@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/*
+  GROOOT Design System
+  Golden growth into rooted green, with organic background marks.
+*/
+
+:root {
+  --radius: 0.5rem;
+
+  /* Surfaces */
+  --background: 47 95% 96%;
+  --foreground: 160 14% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 160 14% 13%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 160 14% 13%;
+
+  /* Primary - GROOOT green */
+  --primary: 158 59% 28%;
+  --primary-foreground: 36 100% 98%;
+
+  /* Secondary - GROOOT gold */
+  --secondary: 44 93% 65%;
+  --secondary-foreground: 150 60% 97%;
+
+  /* Accent — subtle trust blue */
+  --accent: 205 82% 52%;
+  --accent-foreground: 205 60% 97%;
+
+  --muted: 150 18% 95%;
+  --muted-foreground: 155 9% 40%;
+
+  --destructive: 0 75% 55%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 150 16% 88%;
+  --input: 150 16% 88%;
+  --ring: 158 59% 28%;
+
+  /* Brand extras for gradients / illustrations / markers */
+  --brand-orange: 44 93% 65%;
+  --brand-amber: 44 93% 65%;
+  --brand-green: 158 59% 28%;
+  --brand-lime: 130 52% 44%;
+  --brand-blue: 205 82% 52%;
+}
+
+.dark {
+  --background: 160 18% 8%;
+  --foreground: 48 30% 96%;
+  --card: 160 16% 11%;
+  --card-foreground: 48 30% 96%;
+  --popover: 160 16% 11%;
+  --popover-foreground: 48 30% 96%;
+  --primary: 24 94% 57%;
+  --primary-foreground: 24 40% 10%;
+  --secondary: 152 48% 44%;
+  --secondary-foreground: 150 60% 97%;
+  --accent: 205 78% 58%;
+  --accent-foreground: 205 60% 10%;
+  --muted: 160 12% 17%;
+  --muted-foreground: 150 10% 64%;
+  --destructive: 0 70% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 158 10% 22%;
+  --input: 158 10% 22%;
+  --ring: 24 94% 57%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-brand-orange: hsl(var(--brand-orange));
+  --color-brand-amber: hsl(var(--brand-amber));
+  --color-brand-green: hsl(var(--brand-green));
+  --color-brand-lime: hsl(var(--brand-lime));
+  --color-brand-blue: hsl(var(--brand-blue));
+
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-sans), ui-sans-serif, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 14px);
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    position: relative;
+    background:
+      linear-gradient(150deg, #f8c954 0%, #f2cf68 28%, #8fae58 64%, #1d7151 100%);
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.24;
+    background-image:
+      url("data:image/svg+xml,%3Csvg width='640' height='460' viewBox='0 0 640 460' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231d7151' stroke-linecap='round'%3E%3Cpath d='M-40 92C82 8 126 188 244 96S438 36 526 118 678 184 714 80' stroke-width='18' opacity='.28'/%3E%3Cpath d='M42 370C130 312 198 420 284 348s160-74 222-16 106 54 174 4' stroke-width='12' opacity='.22'/%3E%3Cpath d='M64 40 214 10M404 52 612 24M34 228 172 192M468 230 632 194M188 444 314 414' stroke-width='1.6' opacity='.72'/%3E%3Cg opacity='.5'%3E%3Cpath d='M104 302v-64M104 238c-34 18-50 6-60-20 28-10 52-2 60 20Zm0 8c38-20 58-8 70 20-32 10-56 2-70-20Z' stroke-width='4'/%3E%3Cpath d='M526 330v-82M526 250c-42 20-66 8-78-26 36-12 68-2 78 26Zm0 12c48-24 76-10 90 28-40 12-74 0-90-28Z' stroke-width='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-position: 0 0, 52% 18%;
+    background-size: 640px 460px;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image:
+      linear-gradient(24deg, transparent 0 18%, #1d7151 18.2% 18.45%, transparent 18.65% 100%),
+      linear-gradient(112deg, transparent 0 38%, #1d7151 38.15% 38.35%, transparent 38.55% 100%),
+      linear-gradient(158deg, transparent 0 70%, #1d7151 70.15% 70.35%, transparent 70.55% 100%);
+    background-size: 520px 360px, 460px 340px, 680px 420px;
+  }
+
+  body > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Respect users who prefer reduced motion (accessibility) */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 80rem;
+}
+
+/* Signature gradient: GROOOT gold into rooted green. */
+@utility bg-sunrise {
+  background-image: linear-gradient(
+    120deg,
+    #f8c954 0%,
+    #d8c35d 42%,
+    #1d7151 115%
+  );
+}
+
+@utility bg-meadow {
+  background-image: linear-gradient(
+    135deg,
+    hsl(var(--brand-green)) 0%,
+    hsl(var(--brand-lime)) 60%,
+    hsl(var(--brand-blue)) 130%
+  );
+}
+
+@utility bg-aurora {
+  background-image: radial-gradient(
+      circle at 12% 18%,
+      hsl(var(--brand-orange) / 0.32),
+      transparent 45%
+    ),
+    radial-gradient(circle at 88% 12%, hsl(var(--brand-amber) / 0.28), transparent 50%),
+    radial-gradient(circle at 50% 92%, hsl(var(--brand-green) / 0.26), transparent 55%),
+    radial-gradient(circle at 78% 80%, hsl(var(--brand-blue) / 0.16), transparent 45%);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    #f8c954,
+    #1d7151
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
